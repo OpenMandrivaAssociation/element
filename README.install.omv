@@ -1,0 +1,66 @@
+Element is the Matrix collaboration client. This package is the web
+application (the same one Element Desktop embeds in Electron), installed
+as static files the way WordPress is.
+
+The files are in /srv/www/element. Settings live in
+/etc/element/config.json, which is also available to the application as
+/srv/www/element/config.json. The browser downloads that file, so do
+not put secrets in it.
+
+The packaged configuration talks to matrix.org. You can log in with a
+matrix.org account without changing anything. To use another homeserver,
+edit default_server_config in /etc/element/config.json and reload the
+page. A homeserver from the synapse package listens on
+http://127.0.0.1:8008 and its server name is whatever you set as
+SYNAPSE_SERVER_NAME. For example:
+
+  "default_server_config": {
+      "m.homeserver": {
+          "base_url": "http://127.0.0.1:8008",
+          "server_name": "matrix.example.org"
+      }
+  }
+
+Do not serve Element on the same host name as the homeserver. A script
+injected by one can then act as the other.
+
+nginx
+-----
+element-nginx installs /etc/nginx/sites-available/element.conf. On the
+first install it links that file into sites-enabled. If nginx is
+already running, reload it:
+
+  systemctl reload nginx
+
+Then open http://element.localhost/
+
+element.localhost resolves to this machine. The site also answers any
+other name matching element.* . The packaged site is HTTP on port 80.
+https://element.localhost/ still hits nginx's default site, which is a
+different document root. Add a TLS server of your own, or keep using
+the http URL, before you put this on a public name.
+
+Remove the sites-enabled symlink to disable the site. Later package
+updates will not put it back.
+
+apache
+------
+element-apache serves the application at /element on the existing
+Apache server. If httpd is already running, reload it:
+
+  systemctl reload httpd
+
+Then open http://localhost/element/
+
+Chat works from that path. A dedicated host name is a better match for
+Element Call and the mobile-app link files, which request a few URLs
+from the root of the host. To do that, point a virtual host's
+DocumentRoot at /srv/www/element.
+
+Upgrades
+--------
+/etc/element/config.json is kept across updates. After an upgrade,
+compare it with /srv/www/element/config.sample.json. New settings are
+described at
+
+  https://github.com/element-hq/element-web/blob/develop/docs/config.md

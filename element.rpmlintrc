@@ -1,0 +1,9 @@
+# Upstream ships an empty Element Call stylesheet, and both hashed and
+# plain copies of the same fonts and icons. Both names are referenced.
+addFilter("zero-length .*element-call-component.css")
+addFilter("files-duplicated-waste")
+addFilter("files-duplicate ")
+# Android app-link file shipped at the web root.
+addFilter("hidden-file-or-dir .*/[.]well-known")
+# First-install link into sites-enabled. Removed by the admin, it stays removed.
+addFilter("W: dangerous-command-in-%post ln")

@@ -57,6 +57,30 @@ Element Call and the mobile-app link files, which request a few URLs
 from the root of the host. To do that, point a virtual host's
 DocumentRoot at /srv/www/element.
 
+Calls
+-----
+Element already includes its call widget. Voice and video need a
+LiveKit media server and lk-jwt-service in front of it. element
+recommends lk-jwt-service, and that package requires livekit.
+
+A matrix.org account places calls through matrix.org. Nothing local
+has to be running for that.
+
+Calls between users on a Synapse you run here need all three packages.
+Set SYNAPSE_SERVER_NAME before the first start of synapse, install
+lk-jwt-service, and point default_server_config at
+http://127.0.0.1:8008 as above. The lk-jwt-service package writes
+Synapse's MatrixRTC config and restarts Synapse when that file was
+created. Details, including how to reach a call from another machine,
+are in /usr/share/doc/lk-jwt-service/README.omv (the same text is
+README.omv in the lk-jwt-service source package).
+
+The packaged media path is loopback. Two browsers on this machine can
+call each other. Other machines cannot, until LiveKit is given an
+address they can send UDP to. http://element.localhost/ is the page to
+use for a local call. The camera and microphone are available there,
+and the page is not mixed with https.
+
 Upgrades
 --------
 /etc/element/config.json is kept across updates. After an upgrade,

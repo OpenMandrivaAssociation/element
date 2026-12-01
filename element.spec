@@ -5,7 +5,7 @@
 Summary:	Web client for the Matrix network
 Name:		element
 Version:	1.12.36
-Release:	1
+Release:	2
 License:	AGPL-3.0-or-later OR GPL-3.0-or-later
 Group:		Networking/Instant Messenger
 URL:		https://github.com/element-hq/element-web
@@ -17,6 +17,7 @@ Source4:	LICENSE-COMMERCIAL
 Source5:	element.rpmlintrc
 Provides:	element-web = %{EVRD}
 Requires:	element-webserver-integration = %{EVRD}
+Recommends:	lk-jwt-service
 BuildArch:	noarch
 
 %description
@@ -26,7 +27,9 @@ static files in the same shape as WordPress.
 
 The site root is /srv/www/element. Shipped settings connect to
 matrix.org. See README.install.omv for the Nginx or Apache setup,
-and for pointing the client at another server such as Synapse.
+for pointing the client at another server such as Synapse, and for
+voice and video calls. Those need lk-jwt-service on a homeserver you
+run; a matrix.org account uses matrix.org's media servers.
 
 %package nginx
 Summary:	Nginx site for the Element Matrix client
